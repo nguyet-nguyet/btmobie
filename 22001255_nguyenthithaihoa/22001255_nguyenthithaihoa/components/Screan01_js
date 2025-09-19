@@ -1,0 +1,44 @@
+import react, {useState} from 'react'
+import { StyleSheet, Text, View, ScrollView, image } from 'react-native';
+
+export default function Screan01(){
+  const [image] = useState([
+    {id: 1, source: require(../assets/anh01.png)};
+    {id: 1, source: require(../assets/anh02.png)};
+  ])
+
+  return(
+    <ScrollView style=(style.container)>
+    <Text style =(style.title)>Screan01 </Text>
+    <View  style =(style.grid)>
+    {image.map((img)=>(
+        <image key={img.id} source={img.source} style={style.image/>))} 
+    </View>    
+    </ScrollView>
+  );
+}
+
+const style = StyleSheet.create({
+  container:{
+    flex:1,
+    padding:16,
+    backgroudColor: white,
+    magin:10
+    }
+  title: {
+    fonSize:20,
+    fontWeight: 'bold',
+    textAlign: 'center',
+    maginBottom: 10
+  }
+  grid:{
+    flexDirection: 'row',
+    flexWrap: 'weap'
+  }
+  image:{
+    widch: 150,
+    height: 100,
+    borderRadius: 5,
+    magin:5
+  }
+})
